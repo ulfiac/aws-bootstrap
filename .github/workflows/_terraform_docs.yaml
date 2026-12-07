@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   terraform-docs:
-    uses: ulfiac/commons/.github/workflows/reusable_terraform_docs.yaml@05fad93affee0aa3d38bee5645d246b6ec96777e # v1.0.81
+    uses: ulfiac/commons/.github/workflows/reusable_terraform_docs.yaml@dd68702e9b17a187c779b0b9d76826c3ceba3d15 # v1.0.82
     with:
       find-dir: 'terraform'
     secrets:
