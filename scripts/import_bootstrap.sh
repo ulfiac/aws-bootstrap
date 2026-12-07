@@ -23,11 +23,12 @@ AWS_ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 # check if OIDC provider exists before importing
 # if it does, import the resources
 # if it does not, skip the import
-# grep -q will return exit code 0 if the pattern is found, otherwise it returns 1
 function import_oidc_provider() {
-  if aws iam list-open-id-connect-providers | grep -q "$OIDC_PROVIDER_HOSTNAME"; then
+  local oidc_provider_arn="arn:aws:iam::${AWS_ACCOUNT_ID}:oidc-provider/${OIDC_PROVIDER_HOSTNAME}"
+
+  if aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$oidc_provider_arn" > /dev/null 2>&1; then
     echo -e "\n\nOIDC provider '$OIDC_PROVIDER_HOSTNAME' exists. Importing...\n\n"
-    terraform import 'aws_iam_openid_connect_provider.oidc_gha' "arn:aws:iam::${AWS_ACCOUNT_ID}:oidc-provider/${OIDC_PROVIDER_HOSTNAME}"
+    terraform import 'aws_iam_openid_connect_provider.oidc_gha' "$oidc_provider_arn"
   else
     echo -e "\n\nOIDC provider '$OIDC_PROVIDER_HOSTNAME' does not exist.  No import needed.\n\n"
   fi
