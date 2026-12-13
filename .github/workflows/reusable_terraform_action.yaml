@@ -62,9 +62,9 @@ permissions:
 jobs:
   terraform_action:
     name: "${{ inputs.terraform_action }}: ${{ inputs.aws_environment }}"
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-26.04-arm
     container:
-      image: ghcr.io/ulfiac/terragrunt-runner:1.2.3@sha256:9ee33ca13d3654ec14b0305f630cc3ebee355fcd040bbeac9e705d159312d2f8
+      image: ghcr.io/ulfiac/terra-runner:1.2.3@sha256:a7a7f1b60fcb540aa146ad11515126e4abd36aff50ed33bb2d7f1e6094c2c77f
     defaults:
       run:
         shell: bash
