@@ -64,7 +64,7 @@ jobs:
     name: "${{ inputs.terraform_action }}: ${{ inputs.aws_environment }}"
     runs-on: ubuntu-26.04-arm
     container:
-      image: ghcr.io/ulfiac/terra-runner:1.2.3@sha256:4e739388e63133e8e48b3053b54e37e752b439a89dff3e745863e39ef6827fc1
+      image: ghcr.io/ulfiac/terra-runner:1.2.4@sha256:16b32649b6d5eac43a9be2f6eb33692613bfc8a7dafa93d456859910fd4f45fe
     defaults:
       run:
         shell: bash
