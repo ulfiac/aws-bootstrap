@@ -49,14 +49,43 @@ function import_iam_role() {
 }
 
 
+# check if role and policy exist before importing
+# if it does, import the resources
+# if it does not, skip the import
+function import_oidc_iam_role() {
+  local account_id="$1"
+  local provider="$2"
+  local role_name="role-switch-oidc-${provider}"
+  local policy_name="role-switch-oidc-${provider}"
+  local policy_arn="arn:aws:iam::${account_id}:policy/${policy_name}"
+
+  if [[ "$provider" != "aws" ]]; then
+    if aws iam get-policy --policy-arn "$policy_arn" > /dev/null 2>&1; then
+      echo -e "\n\nPolicy '$policy_arn' exists. Importing...\n\n"
+      terraform import "aws_iam_policy.oidc_${provider}" "$policy_arn"
+    else
+      echo -e "\n\nPolicy '$policy_arn' does not exist. No import needed.\n\n"
+    fi
+  fi
+
+  if aws iam get-role --role-name "$role_name" > /dev/null 2>&1; then
+    echo -e "\n\nIAM role '$role_name' exists. Importing...\n\n"
+    terraform import "aws_iam_role.oidc_${provider}" "$role_name"
+    terraform import "aws_iam_role_policy_attachments_exclusive.oidc_${provider}" "$role_name"
+  else
+    echo -e "\n\nIAM role '$role_name' does not exist.  No import needed.\n\n"
+  fi
+}
+
+
 # check if bucket exists before importing
 # if it does, import the resources
 # if it does not, skip the import
 function import_tf_state_bucket() {
   local account_id="$1"
   local region="$2"
-  local tf_state_bucket_name="terraform-state-${account_id}-${region}"
   local region_underscore="${region//-/_}"
+  local tf_state_bucket_name="terraform-state-${account_id}-${region}"
 
   if aws s3api head-bucket --bucket "$tf_state_bucket_name" --region "$region" > /dev/null 2>&1; then
     echo -e "\n\nBucket '$tf_state_bucket_name' exists. Importing...\n\n"
@@ -82,6 +111,18 @@ echo "::endgroup::"
 
 echo "::group::import iam role:"
 import_iam_role
+echo "::endgroup::"
+
+echo "::group::import oidc iam role(aws):"
+import_oidc_iam_role "$AWS_ACCOUNT_ID" "aws"
+echo "::endgroup::"
+
+echo "::group::import oidc iam role(github):"
+import_oidc_iam_role "$AWS_ACCOUNT_ID" "github"
+echo "::endgroup::"
+
+echo "::group::import oidc iam role(grafana):"
+import_oidc_iam_role "$AWS_ACCOUNT_ID" "grafana"
 echo "::endgroup::"
 
 echo "::group::import bucket(us-east-2):"
