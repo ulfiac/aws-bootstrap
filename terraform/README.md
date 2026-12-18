@@ -33,11 +33,24 @@ Terraform module to create AWS infrastructure components to support IaC automati
 | Name | Type |
 |------|------|
 | [aws_iam_openid_connect_provider.oidc_gha](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_openid_connect_provider) | resource |
+| [aws_iam_policy.oidc_github](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
+| [aws_iam_policy.oidc_grafana](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_role.oidc](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role) | resource |
+| [aws_iam_role.oidc_aws](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role) | resource |
+| [aws_iam_role.oidc_github](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role) | resource |
+| [aws_iam_role.oidc_grafana](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role) | resource |
 | [aws_iam_role_policy_attachments_exclusive.oidc](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachments_exclusive) | resource |
+| [aws_iam_role_policy_attachments_exclusive.oidc_aws](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachments_exclusive) | resource |
+| [aws_iam_role_policy_attachments_exclusive.oidc_github](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachments_exclusive) | resource |
+| [aws_iam_role_policy_attachments_exclusive.oidc_grafana](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_role_policy_attachments_exclusive) | resource |
 | [aws_iam_policy.admin_access](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy) | data source |
 | [aws_iam_policy.billing](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy) | data source |
 | [aws_iam_policy_document.assume_role_policy_oidc](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.assume_role_policy_oidc_aws](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.assume_role_policy_oidc_github](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.assume_role_policy_oidc_grafana](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.oidc_github](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.oidc_grafana](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
 
 ## Inputs
 
