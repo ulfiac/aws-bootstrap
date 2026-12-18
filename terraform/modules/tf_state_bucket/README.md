@@ -41,7 +41,10 @@ No inputs.
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| terraform\_state\_bucket\_arn | The ARN of the Terraform state S3 bucket |
+| terraform\_state\_bucket\_name | The name of the Terraform state S3 bucket |
 <!-- END_TF_DOCS -->
 
 ## Updating This README
