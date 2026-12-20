@@ -35,20 +35,6 @@ function import_oidc_provider() {
 }
 
 
-# check if role exists before importing
-# if it does, import the resources
-# if it does not, skip the import
-function import_iam_role() {
-  if aws iam get-role --role-name "$OIDC_ROLE_TO_ASSUME" > /dev/null 2>&1; then
-    echo -e "\n\nIAM role '$OIDC_ROLE_TO_ASSUME' exists. Importing...\n\n"
-    terraform import 'aws_iam_role.oidc' "$OIDC_ROLE_TO_ASSUME"
-    terraform import 'aws_iam_role_policy_attachments_exclusive.oidc' "$OIDC_ROLE_TO_ASSUME"
-  else
-    echo -e "\n\nIAM role '$OIDC_ROLE_TO_ASSUME' does not exist.  No import needed.\n\n"
-  fi
-}
-
-
 # check if role and policy exist before importing
 # if it does, import the resources
 # if it does not, skip the import
@@ -107,10 +93,6 @@ echo -e "\n\nStarting import of existing AWS resources into Terraform state...\n
 
 echo "::group::import oidc provider:"
 import_oidc_provider
-echo "::endgroup::"
-
-echo "::group::import iam role:"
-import_iam_role
 echo "::endgroup::"
 
 echo "::group::import oidc iam role(aws):"
